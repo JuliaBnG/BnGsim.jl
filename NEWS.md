@@ -1,5 +1,14 @@
 # BnGsim.jl release notes
 
+## v1.0.3
+
+- Restore chip-only gathering (`_haplotypes(pop, ids, sc.chip)`) in `_kinv`:
+  because `Population` stores genomes per cohort in `pop.blocks`, gathering
+  all `nlc` loci before calling `grm(H; p, loci = sc.chip)` in 1.0.2 was
+  1.75x slower and allocated 14.4x more memory at `nid = 500, nlc = 500k,
+  nchip = 10k` (97.6 MiB vs 6.8 MiB). Results are identical (`==`).
+- Breaking changes: None.
+
 ## v1.0.2
 
 - Remove the 0.36.0 workaround that gathered chip loci into a dense
