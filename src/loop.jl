@@ -870,22 +870,6 @@ function _haplotypes(pop::Population, ids)
     return out
 end
 
-# The haplotypes of `ids` at `loci` only (e.g. the chip): `grm` takes time
-# in proportion to every locus of the haplotypes it is given, whichever it
-# uses, and the founders carry many more segregating loci than the chip.
-function _haplotypes(pop::Population, ids, loci::AbstractVector{<:Integer})
-    B = BitMatrix(undef, length(loci), 2length(ids))
-    for (k, i) in enumerate(ids)
-        j = Int(pop.slot[i])
-        j > 0 || throw(ArgumentError("the genome of animal $i was dropped (retain = :active)"))
-        src = pop.blocks[pop.generation[i]+1].gt
-        for h = 0:1
-            B[:, 2k-1+h] = view(src, loci, 2j - 1 + h)
-        end
-    end
-    return Haplotype(B)
-end
-
 """
     genotyped(pop::Population, scheme::Scheme, t = current_step(pop)) -> Vector{Int}
 
@@ -919,10 +903,9 @@ end
 function _kinv(pop::Population, sc::Scheme, v::PedigreeView)
     sc.evaluation == :pblup && return ainv(v.sire, v.dam)
     ids = intersect(genotyped(pop, sc), v.ids)            # both ascending
-    H = _haplotypes(pop, ids, sc.chip)                    # the chip loci only
-    base = pop.blocks[1]                                  # the founders
-    p = vec(sum(dosage(base, sc.chip); dims = 2)) ./ base.nhp
-    G = grm(H; p = p)
+    H = _haplotypes(pop, ids)
+    p = _frequencies(pop.blocks[1])
+    G = grm(H; p = p, loci = sc.chip)
     sc.evaluation == :ssgblup && return hinv(v.sire, v.dam, G, id_to_row(v, ids); delta = sc.blend)
     sc.blend > 0 && (G = (1 - sc.blend) .* G .+ sc.blend .* nrm(v.sire, v.dam))
     inv(cholesky(Symmetric(G)))
