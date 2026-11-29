@@ -594,4 +594,7 @@ the API to what 1.0 promises (decided 2026-11-25): `sample_loci`
 requires `rng`; `philox4x64`, `keyed_int` and `transport` are
 unexported; BnGStructs types are promised as far as BnGsim's compat
 bound allows; the promise is stated on the API page. **1.0.0**
-(decided 2026-11-25), with the code of 0.38.0.
+(decided 2026-11-25), with the code of 0.38.0. **1.0.1** widens
+`Breeding` compat to `0.4, 0.5`; **1.0.2** raises `RelationshipMatrices`
+compat to `0.7.9` and removes the 0.36.0 workaround of gathering chip
+loci before calling `grm(H; loci = chip)`.

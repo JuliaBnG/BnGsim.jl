@@ -1,5 +1,15 @@
 # BnGsim.jl release notes
 
+## v1.0.2
+
+- Remove the 0.36.0 workaround that gathered chip loci into a dense
+  `BitMatrix` before calling `RelationshipMatrices.grm`: `_kinv` now calls
+  `grm(H; p, loci = sc.chip)` directly, relying on the locus-compacting
+  popcount kernel added in `RelationshipMatrices` 0.7.9. Results are
+  identical (`==`).
+- Compat: `RelationshipMatrices = "0.7.9"`.
+- Breaking changes: None.
+
 ## v1.0.1
 
 - Compat: allow `Breeding = "0.4, 0.5"` (supports `Breeding.jl` 0.5.x
