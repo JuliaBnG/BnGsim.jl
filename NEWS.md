@@ -1,5 +1,11 @@
 # BnGsim.jl release notes
 
+## v1.0.1
+
+- Compat: allow `Breeding = "0.4, 0.5"` (supports `Breeding.jl` 0.5.x
+  `animal_model` and single-step `:H`). No code or behaviour changes.
+- Breaking changes: None.
+
 ## v1.0.0
 
 The first stable release. The code is that of 0.38.0; what changes is
