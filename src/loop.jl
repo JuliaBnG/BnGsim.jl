@@ -1235,7 +1235,9 @@ reached, the generation interval used and whether the bound could be met
 the bound is `K/2` and the kinship ``c'Ac/2`` of `Breeding.TM1997`'s
 contributions, on the same kinship scale, and `ocs_L` is `NaN`; when `K`
 cannot be met, TM1997 returns the minimum-coancestry contributions and
-`ocs_feasible` is `false`.
+`ocs_feasible` is `false`. From Breeding 0.6 (BnGsim 1.1), TM1997 returns
+the optimum of its quadratic programme; earlier versions could stop short
+of it.
 """
 function select_parents(pop::Population, sc::Scheme, m)
     g = current_step(pop)

@@ -65,7 +65,9 @@ Names: `MME`, `mme`, `RandomEffect`, `solve_mme`, `incidence`, `TM1997`,
   equations and `solve_mme` returns the fixed effects, then the random
   ones, in one vector, equal to a dense solve of those equations.
 - `TM1997(u, sex, A, K)` returns contributions `c` summing to 1, `cAc`,
-  and a feasibility flag read by `feasible`.
+  and a feasibility flag read by `feasible`. From Breeding 0.6 the
+  contributions are the optimum of the quadratic programme (dropped
+  candidates are re-admitted when their KKT condition fails).
 
 ## Contract tests
 
