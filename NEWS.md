@@ -1,5 +1,20 @@
 # BnGsim.jl release notes
 
+## v1.1.0
+
+- Compat: `Breeding = "0.6"`. Breeding 0.6.0 fixes `TM1997`, which
+  dropped candidates with negative contributions and never re-admitted
+  them, so it could stop short of the optimum of its quadratic programme
+  (on random pedigree problems, in 10–22% of cases, by up to 28% of the
+  merit `c'u`). It now returns the optimum.
+- Seeded results of schemes with `selection = :ocs` and `ocs = :fixed`
+  change wherever the old contributions were not optimal: the optimum
+  usually uses more parents and gives more gain at the same kinship
+  bound. Other selection methods are unchanged. The Breeding version of
+  a run is in its metadata (`packages`).
+- Breaking changes: None in the API. Results of `ocs = :fixed` change, as
+  above.
+
 ## v1.0.3
 
 - Restore chip-only gathering (`_haplotypes(pop, ids, sc.chip)`) in `_kinv`:
