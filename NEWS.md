@@ -1,5 +1,15 @@
 # BnGsim.jl release notes
 
+## v1.1.2
+
+- Compat: `FisherWright = "0.8.2, 0.9, 0.10, 0.11, 1"`. FisherWright 1.0.0
+  removes the deprecations of 0.10 (record fields read through the
+  result, the positional result constructors, `fisher_wright(sp, nt)`)
+  and requires BnGStructs 0.4; BnGsim uses none of them.
+- Seeded results are unchanged: FisherWright 1.0.0 gives the same seeded
+  output as 0.11.0.
+- Breaking changes: None.
+
 ## v1.1.1
 
 - Compat: `Breeding = "0.6, 0.7"`. Breeding 0.7 adds samplers (multi-chain
