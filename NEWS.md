@@ -1,5 +1,16 @@
 # BnGsim.jl release notes
 
+## v1.1.1
+
+- Compat: `Breeding = "0.6, 0.7"`. Breeding 0.7 adds samplers (multi-chain
+  diagnostics, half-t priors, LOO, BayesR, packed genotypes) and
+  matrix-free relationship matrices in the mixed-model equations. BnGsim
+  uses none of the APIs that 0.7.0 changed (`BayesResult` and
+  `GibbsResult` constructors, `bayes_snp` with `niter ≤ burnin`).
+- Seeded results are unchanged: the functions BnGsim calls give the same
+  numbers in Breeding 0.6 and 0.7.
+- Breaking changes: None.
+
 ## v1.1.0
 
 - Compat: `Breeding = "0.6"`. Breeding 0.6.0 fixes `TM1997`, which
