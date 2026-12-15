@@ -1,5 +1,13 @@
 # BnGsim.jl release notes
 
+## v1.1.3
+
+- Compat: `Breeding = "0.6, 0.7, 0.8"`. Breeding 0.8 adds large-scale
+  optimum contribution selection (`ocs`, `OCSResult`); BnGsim does not use
+  it, and nothing it uses has changed.
+- Seeded results are unchanged.
+- Breaking changes: None.
+
 ## v1.1.2
 
 - Compat: `FisherWright = "0.8.2, 0.9, 0.10, 0.11, 1"`. FisherWright 1.0.0
